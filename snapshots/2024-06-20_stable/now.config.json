@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_flight_comma",
+  "scopeId": "63f7e4bd97f40b50fc1cf4ef9153afa5",
+  "name": "Flight Command Center",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}

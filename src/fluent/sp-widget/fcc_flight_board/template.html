@@ -1,0 +1,129 @@
+<div class="fcc-board">
+  <!-- Header Banner -->
+  <div class="fcc-board-header">
+    <h2 class="fcc-board-title">DEPARTURES</h2>
+    <div class="fcc-board-actions">
+      <button type="button" class="fcc-action-btn" ng-click="c.expandAll()" title="Expand all">
+        <span class="glyphicon glyphicon-resize-full"></span>
+      </button>
+      <button type="button" class="fcc-action-btn" ng-click="c.collapseAll()" title="Collapse all">
+        <span class="glyphicon glyphicon-resize-small"></span>
+      </button>
+      <button type="button" class="fcc-refresh-btn" ng-click="c.refresh()" ng-disabled="c.loading">
+        <span class="glyphicon glyphicon-refresh" ng-class="{'fcc-spin': c.loading}"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Filter Bar — bigger, centered -->
+  <div class="fcc-board-kpis">
+    <p class="fcc-board-caption">Flights impacted by IT incidents</p>
+    <div class="fcc-kpi-items">
+    <div class="fcc-kpi-item" ng-class="{'fcc-kpi-active': c.activeFilter === 'all'}" ng-click="c.filterByStatus('all')">
+      <span class="fcc-kpi-count">{{c.data.summary.total}}</span>
+      <span class="fcc-kpi-text">ALL FLIGHTS</span>
+    </div>
+    <div class="fcc-kpi-item fcc-kpi-ontime" ng-class="{'fcc-kpi-active': c.activeFilter === 'on_time'}" ng-click="c.filterByStatus('on_time')">
+      <span class="fcc-kpi-count">{{c.data.summary.on_time}}</span>
+      <span class="fcc-kpi-text">ON TIME</span>
+    </div>
+    <div class="fcc-kpi-item fcc-kpi-delayed" ng-class="{'fcc-kpi-active': c.activeFilter === 'delayed'}" ng-click="c.filterByStatus('delayed')">
+      <span class="fcc-kpi-count">{{c.data.summary.delayed}}</span>
+      <span class="fcc-kpi-text">DELAYED</span>
+    </div>
+    <div class="fcc-kpi-item fcc-kpi-atrisk" ng-class="{'fcc-kpi-active': c.activeFilter === 'at_risk'}" ng-click="c.filterByStatus('at_risk')">
+      <span class="fcc-kpi-count">{{c.data.summary.at_risk}}</span>
+      <span class="fcc-kpi-text">AT RISK</span>
+    </div>
+    </div>
+  </div>
+
+  <!-- Table Header -->
+  <div class="fcc-table-header">
+    <span class="fcc-col fcc-col-time">Time</span>
+    <span class="fcc-col fcc-col-dest">Destination</span>
+    <span class="fcc-col fcc-col-flight">Flight</span>
+    <span class="fcc-col fcc-col-gate">Gate</span>
+    <span class="fcc-col fcc-col-pax">PAX</span>
+    <span class="fcc-col fcc-col-inc">Incidents</span>
+    <span class="fcc-col fcc-col-status">Status</span>
+    <span class="fcc-col fcc-col-action"></span>
+  </div>
+
+  <!-- Flight Rows -->
+  <div class="fcc-table-body" ng-if="c.filteredFlights.length > 0">
+    <div ng-repeat="f in c.filteredFlights track by f.sys_id" class="fcc-row-wrapper">
+      <div class="fcc-table-row" ng-click="c.toggleExpand(f)" ng-class="{'fcc-row-expanded': f._expanded}">
+        <span class="fcc-col fcc-col-time fcc-time-val">{{f.departure_time}}</span>
+        <span class="fcc-col fcc-col-dest fcc-dest-val" ng-class="{'fcc-dest-delayed': f.status === 'delayed'}">{{f.arrival_airport}}</span>
+        <span class="fcc-col fcc-col-flight fcc-flight-val">{{f.flight_number}}</span>
+        <span class="fcc-col fcc-col-gate fcc-gate-val">{{f.terminal}}{{f.gate}}</span>
+        <span class="fcc-col fcc-col-pax fcc-pax-val">{{f.passenger_count}}</span>
+        <span class="fcc-col fcc-col-inc">
+          <span class="fcc-inc-badge" ng-if="f.incident_count > 0">{{f.incident_count}}</span>
+          <span class="fcc-inc-none" ng-if="f.incident_count == 0">—</span>
+        </span>
+        <span class="fcc-col fcc-col-status">
+          <span class="fcc-status" ng-class="c.getStatusClass(f.status)">{{c.getStatusLabel(f.status) | uppercase}}</span>
+        </span>
+        <span class="fcc-col fcc-col-action">
+          <a ng-click="c.viewFlight(f, $event)" class="fcc-detail-link" title="View details"><span class="glyphicon glyphicon-new-window"></span></a>
+        </span>
+      </div>
+
+      <!-- Expanded Panel -->
+      <div ng-if="f._expanded" class="fcc-expanded-panel">
+        <div class="fcc-expand-grid">
+          <div class="fcc-expand-left">
+            <div class="fcc-info-block" ng-if="f.ai_summary">
+              <label>AI IMPACT SUMMARY</label>
+              <p>{{f.ai_summary}}</p>
+            </div>
+            <div class="fcc-info-block" ng-if="f.delay_reason">
+              <label>DELAY CAUSE</label>
+              <p>{{f.delay_reason}}</p>
+            </div>
+            <div class="fcc-info-block">
+              <label>ROUTE</label>
+              <p>{{f.departure_airport}} → {{f.arrival_airport}} &nbsp;|&nbsp; {{f.flight_date}}</p>
+            </div>
+          </div>
+          <div class="fcc-expand-right">
+            <div ng-if="f.incident_count > 0" class="fcc-incident-viz">
+              <label>LINKED ITSM INCIDENTS</label>
+              <div class="fcc-inc-indicator">
+                <span class="fcc-inc-dot" ng-repeat="i in c.getIncidentDots(f.incident_count) track by $index" ng-class="$index < 2 ? 'fcc-inc-dot-critical' : 'fcc-inc-dot-warn'"></span>
+              </div>
+              <span class="fcc-inc-count-text">{{f.incident_count}} active incident{{f.incident_count > 1 ? 's' : ''}} linked</span>
+            </div>
+            <div ng-if="f.financial_exposure_hkd > 0" class="fcc-finance-block">
+              <label>FINANCIAL EXPOSURE</label>
+              <table class="fcc-calc-table">
+                <tr><td>Passengers</td><td>{{f.passenger_count}} PAX</td></tr>
+                <tr><td>Delay</td><td>{{f.delay_minutes}} min</td></tr>
+                <tr ng-if="f.delay_minutes >= 120"><td>Meal vouchers</td><td>HKD ${{(f.passenger_count * 80) | number:0}}</td></tr>
+                <tr ng-if="f.delay_minutes >= 240"><td>Hotel</td><td>HKD ${{(f.passenger_count * 450) | number:0}}</td></tr>
+                <tr class="fcc-calc-total"><td>TOTAL</td><td>HKD ${{f.financial_exposure_hkd | number:0}}</td></tr>
+              </table>
+            </div>
+            <div ng-if="f.financial_exposure_hkd == 0 && f.incident_count == 0">
+              <label>STATUS</label>
+              <p class="fcc-no-exposure">Operating normally — no exposure</p>
+            </div>
+          </div>
+        </div>
+        <div class="fcc-expand-meta">
+          <span><label>Terminal</label> T{{f.terminal}}</span>
+          <span><label>Gate</label> {{f.gate}}</span>
+          <span><label>Arrival</label> {{f.arrival_time}}</span>
+          <span><label>Aircraft</label> {{f.departure_airport === 'HKG' ? 'A350-900' : 'A330-300'}}</span>
+          <span><label>Crew</label> <em ng-class="f.delay_minutes > 120 ? 'fcc-crew-alert' : ''">{{f.delay_minutes > 120 ? 'AT LIMIT' : 'NORMAL'}}</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fcc-empty" ng-if="c.filteredFlights.length === 0 && !c.loading">
+    No flights match the selected filter.
+  </div>
+</div>

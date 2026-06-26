@@ -1,0 +1,12 @@
+.fcc-summary { background: #1a1a2e; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.3); margin-top: 16px; }
+.fcc-summary-header { background: #16213e; padding: 20px 28px; border-bottom: 1px solid rgba(230,184,0,0.15); }
+.fcc-summary-header h4 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #e6b800; text-transform: uppercase; }
+.fcc-summary-body { padding: 28px; }
+.fcc-summary-text { font-size: 18px; color: rgba(255,255,255,0.75); line-height: 1.7; margin: 0 0 24px 0; }
+.fcc-summary-metrics { display: flex; flex-direction: column; gap: 16px; }
+.fcc-metric-card { background: #0f1629; border-radius: 8px; padding: 18px 22px; border: 1px solid rgba(255,255,255,0.06); }
+.fcc-metric-big { display: block; font-size: 32px; font-weight: 800; color: #ffffff; line-height: 1.2; margin-bottom: 4px; }
+.fcc-metric-sm { font-size: 22px !important; }
+.fcc-metric-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+.fcc-metric-danger .fcc-metric-big { color: #ef4444; }
+.fcc-metric-warning .fcc-metric-big { color: #f59e0b; }

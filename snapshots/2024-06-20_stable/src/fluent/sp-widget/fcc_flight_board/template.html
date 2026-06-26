@@ -1,0 +1,153 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h3 class="panel-title pull-left">
+      <span class="glyphicon glyphicon-plane"></span> Flight Status Board
+    </h3>
+    <button type="button" class="btn btn-default btn-sm pull-right" ng-click="c.refresh()" ng-disabled="c.loading">
+      <span class="glyphicon glyphicon-refresh" ng-class="{'sp-spin': c.loading}"></span> Refresh
+    </button>
+    <div class="clearfix"></div>
+  </div>
+  <div class="panel-body">
+    <!-- Summary KPIs — clickable as filters -->
+    <div class="row fcc-kpi-row">
+      <div class="col-xs-6 col-md-3 text-center">
+        <div class="fcc-kpi fcc-kpi-clickable" ng-class="{'fcc-kpi-active': c.activeFilter === 'all'}" ng-click="c.filterByStatus('all')">
+          <span class="fcc-kpi-value">{{c.data.summary.total}}</span>
+          <span class="fcc-kpi-label">Total Flights</span>
+        </div>
+      </div>
+      <div class="col-xs-6 col-md-3 text-center">
+        <div class="fcc-kpi fcc-kpi-success fcc-kpi-clickable" ng-class="{'fcc-kpi-active': c.activeFilter === 'on_time'}" ng-click="c.filterByStatus('on_time')">
+          <span class="fcc-kpi-value">{{c.data.summary.on_time}}</span>
+          <span class="fcc-kpi-label">On Time</span>
+        </div>
+      </div>
+      <div class="col-xs-6 col-md-3 text-center">
+        <div class="fcc-kpi fcc-kpi-danger fcc-kpi-clickable" ng-class="{'fcc-kpi-active': c.activeFilter === 'delayed'}" ng-click="c.filterByStatus('delayed')">
+          <span class="fcc-kpi-value">{{c.data.summary.delayed}}</span>
+          <span class="fcc-kpi-label">Delayed</span>
+        </div>
+      </div>
+      <div class="col-xs-6 col-md-3 text-center">
+        <div class="fcc-kpi fcc-kpi-warning fcc-kpi-clickable" ng-class="{'fcc-kpi-active': c.activeFilter === 'at_risk'}" ng-click="c.filterByStatus('at_risk')">
+          <span class="fcc-kpi-value">{{c.data.summary.at_risk}}</span>
+          <span class="fcc-kpi-label">At Risk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active filter indicator -->
+    <div class="fcc-filter-bar" ng-if="c.activeFilter !== 'all'">
+      <span class="label label-primary">
+        Filtered: {{c.activeFilter === 'on_time' ? 'On Time' : c.activeFilter === 'delayed' ? 'Delayed' : c.activeFilter === 'at_risk' ? 'At Risk' : 'Resolved'}}
+      </span>
+      <a href ng-click="c.filterByStatus('all')" class="fcc-clear-filter">Clear filter</a>
+    </div>
+
+    <!-- Flight Table with expandable rows -->
+    <div class="table-responsive" ng-if="c.filteredFlights.length > 0">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Flight</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Dep</th>
+            <th>Gate</th>
+            <th>PAX</th>
+            <th>Status</th>
+            <th>Delay</th>
+            <th>Exposure (HKD$)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody ng-repeat="f in c.filteredFlights track by f.sys_id">
+          <!-- Main row -->
+          <tr class="fcc-clickable-row" ng-click="c.toggleExpand(f)">
+            <td class="fcc-expand-icon"><span class="glyphicon" ng-class="f._expanded ? 'glyphicon-chevron-down' : 'glyphicon-chevron-right'"></span></td>
+            <td><strong>{{f.flight_number}}</strong></td>
+            <td>{{f.departure_airport}} → {{f.arrival_airport}}</td>
+            <td>{{f.flight_date}}</td>
+            <td>{{f.departure_time}}</td>
+            <td>{{f.terminal}}/{{f.gate}}</td>
+            <td>{{f.passenger_count}}</td>
+            <td><span class="label" ng-class="c.getStatusClass(f.status)">{{c.getStatusLabel(f.status)}}</span></td>
+            <td>{{f.delay_minutes}} min</td>
+            <td>{{f.financial_exposure_hkd | number:0}}</td>
+            <td><a ng-click="c.viewFlight(f, $event)" class="btn btn-xs btn-default" title="Open detail page"><span class="glyphicon glyphicon-new-window"></span></a></td>
+          </tr>
+          <!-- Expanded detail row -->
+          <tr ng-if="f._expanded" class="fcc-expanded-row">
+            <td colspan="11">
+              <div class="fcc-expand-content">
+                <div class="row">
+                  <!-- AI Summary -->
+                  <div class="col-md-6">
+                    <div class="fcc-expand-section">
+                      <h5><span class="glyphicon glyphicon-flash"></span> AI Impact Summary</h5>
+                      <p>{{f.ai_summary || 'No AI summary available for this flight.'}}</p>
+                    </div>
+                    <div class="fcc-expand-section" ng-if="f.delay_reason">
+                      <h5><span class="glyphicon glyphicon-alert"></span> Delay Cause</h5>
+                      <p>{{f.delay_reason}}</p>
+                    </div>
+                  </div>
+                  <!-- Financial Exposure Calculation -->
+                  <div class="col-md-6">
+                    <div class="fcc-expand-section">
+                      <h5><span class="glyphicon glyphicon-usd"></span> Financial Exposure Breakdown</h5>
+                      <table class="table table-condensed fcc-calc-table" ng-if="f.financial_exposure_hkd > 0">
+                        <tbody>
+                          <tr>
+                            <td>Passengers affected</td>
+                            <td class="text-right">{{f.passenger_count}} PAX</td>
+                          </tr>
+                          <tr>
+                            <td>Delay duration</td>
+                            <td class="text-right">{{f.delay_minutes}} min</td>
+                          </tr>
+                          <tr ng-if="f.delay_minutes >= 120">
+                            <td>Meal vouchers ({{f.passenger_count}} × HKD $80)</td>
+                            <td class="text-right">HKD ${{(f.passenger_count * 80) | number:0}}</td>
+                          </tr>
+                          <tr ng-if="f.delay_minutes >= 240">
+                            <td>Hotel accommodation ({{f.passenger_count}} × HKD $450)</td>
+                            <td class="text-right">HKD ${{(f.passenger_count * 450) | number:0}}</td>
+                          </tr>
+                          <tr ng-if="f.delay_minutes >= 180">
+                            <td>Rebooking & EU261 liability (est.)</td>
+                            <td class="text-right">HKD ${{(f.financial_exposure_hkd - (f.delay_minutes >= 240 ? f.passenger_count * 530 : f.delay_minutes >= 120 ? f.passenger_count * 80 : 0)) | number:0}}</td>
+                          </tr>
+                          <tr class="fcc-calc-total">
+                            <td><strong>Total Exposure</strong></td>
+                            <td class="text-right"><strong>HKD ${{f.financial_exposure_hkd | number:0}}</strong></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <p ng-if="f.financial_exposure_hkd == 0" class="text-muted">No financial exposure — flight operating normally.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Flight Metadata -->
+                <div class="row fcc-expand-meta">
+                  <div class="col-xs-4 col-md-2"><label>Terminal</label><span>T{{f.terminal}}</span></div>
+                  <div class="col-xs-4 col-md-2"><label>Gate</label><span>{{f.gate}}</span></div>
+                  <div class="col-xs-4 col-md-2"><label>Arrival</label><span>{{f.arrival_time}}</span></div>
+                  <div class="col-xs-4 col-md-2"><label>Aircraft</label><span>{{f.departure_airport === 'HKG' ? 'A350-900' : 'A330-300'}}</span></div>
+                  <div class="col-xs-4 col-md-2"><label>Load Factor</label><span>{{Math.round(f.passenger_count / (f.departure_airport === 'HKG' && f.arrival_airport === 'YVR' ? 350 : 300) * 100)}}%</span></div>
+                  <div class="col-xs-4 col-md-2"><label>Crew Status</label><span ng-class="f.delay_minutes > 120 ? 'text-danger' : 'text-success'">{{f.delay_minutes > 120 ? 'At Duty Limit' : 'Normal'}}</span></div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center text-muted" ng-if="c.filteredFlights.length === 0 && !c.loading">
+      <span class="glyphicon glyphicon-info-sign"></span> No flights match the selected filter.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="fcc-detail" ng-if="c.data.flight">
+  <!-- Back button -->
+  <div class="fcc-detail-nav">
+    <button type="button" class="fcc-back-btn" ng-click="c.goBack()">
+      <span class="glyphicon glyphicon-arrow-left"></span> Back to Dashboard
+    </button>
+  </div>
+
+  <!-- Flight Header Card -->
+  <div class="fcc-detail-card">
+    <div class="fcc-detail-card-header">
+      <div class="fcc-flight-id">
+        <span class="fcc-flight-num">{{c.data.flight.flight_number}}</span>
+        <span class="fcc-flight-route">{{c.data.flight.departure_airport}} → {{c.data.flight.arrival_airport}}</span>
+      </div>
+      <span class="fcc-status" ng-class="c.getStatusClass(c.data.flight.status)">{{c.getStatusLabel(c.data.flight.status) | uppercase}}</span>
+    </div>
+    <div class="fcc-detail-card-body">
+      <div class="fcc-detail-fields">
+        <div class="fcc-field"><label>Date</label><span>{{c.data.flight.flight_date}}</span></div>
+        <div class="fcc-field"><label>Departure</label><span>{{c.data.flight.departure_time}}</span></div>
+        <div class="fcc-field"><label>Arrival</label><span>{{c.data.flight.arrival_time}}</span></div>
+        <div class="fcc-field"><label>Terminal/Gate</label><span>T{{c.data.flight.terminal}} / {{c.data.flight.gate}}</span></div>
+        <div class="fcc-field"><label>Passengers</label><span>{{c.data.flight.passenger_count}}</span></div>
+        <div class="fcc-field" ng-if="c.data.flight.delay_minutes > 0"><label>Delay</label><span class="fcc-val-danger">{{c.data.flight.delay_minutes}} min</span></div>
+      </div>
+      <div class="fcc-detail-alert" ng-if="c.data.flight.delay_minutes > 0">
+        <div class="fcc-alert-row">
+          <div class="fcc-alert-item"><label>Delay Reason</label><span>{{c.data.flight.delay_reason || 'Unknown'}}</span></div>
+          <div class="fcc-alert-item"><label>Financial Exposure</label><span class="fcc-val-danger">HKD ${{c.data.flight.financial_exposure_hkd | number:0}}</span></div>
+        </div>
+      </div>
+      <div class="fcc-ai-block" ng-if="c.data.flight.ai_summary">
+        <label>AI IMPACT SUMMARY</label>
+        <p>{{c.data.flight.ai_summary}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linked Incidents -->
+  <div class="fcc-detail-card">
+    <div class="fcc-detail-card-header">
+      <span class="fcc-section-title">LINKED IT INCIDENTS ({{c.data.incidents.length}})</span>
+    </div>
+    <div class="fcc-detail-card-body" ng-if="c.data.incidents.length > 0">
+      <div class="fcc-inc-row" ng-repeat="inc in c.data.incidents track by inc.sys_id" ng-click="c.viewIncident(inc)">
+        <div class="fcc-inc-main">
+          <span class="fcc-inc-number">{{inc.number || 'INC'}}</span>
+          <span class="fcc-inc-desc">{{inc.short_description}}</span>
+        </div>
+        <div class="fcc-inc-meta">
+          <span class="fcc-inc-priority">{{inc.priority}}</span>
+          <span class="fcc-inc-state">{{inc.state || 'In Progress'}}</span>
+          <span class="fcc-inc-assignee">{{inc.assigned_to}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="fcc-detail-card-body fcc-empty-state" ng-if="c.data.incidents.length === 0">
+      <span class="glyphicon glyphicon-ok-circle"></span> No linked incidents — flight operating normally.
+    </div>
+  </div>
+</div>
+
+<!-- Not Found -->
+<div class="fcc-detail fcc-not-found" ng-if="!c.data.flight">
+  <span class="glyphicon glyphicon-warning-sign"></span>
+  <h3>Flight Not Found</h3>
+  <p>The requested flight could not be found.</p>
+  <button type="button" class="fcc-back-btn" ng-click="c.goBack()">Return to Dashboard</button>
+</div>

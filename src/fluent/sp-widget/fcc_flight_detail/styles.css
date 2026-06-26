@@ -1,0 +1,61 @@
+/* Detail Page — Dark Command Center Theme — Full Width, XL Fonts */
+.fcc-detail { width: 100%; padding: 28px 0; }
+.fcc-detail-nav { margin-bottom: 28px; }
+.fcc-back-btn { background: #16213e; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); padding: 14px 28px; border-radius: 4px; cursor: pointer; font-size: 18px; }
+.fcc-back-btn:hover { background: #1a1a2e; color: #e6b800; }
+
+/* Cards */
+.fcc-detail-card { background: #1a1a2e; border-radius: 8px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.fcc-detail-card-header { background: #16213e; padding: 24px 36px; border-bottom: 1px solid rgba(230,184,0,0.15); display: flex; align-items: center; justify-content: space-between; }
+.fcc-detail-card-body { padding: 36px; }
+
+/* Flight header */
+.fcc-flight-id { display: flex; align-items: baseline; gap: 20px; }
+.fcc-flight-num { font-size: 40px; font-weight: 800; color: #ffffff; }
+.fcc-flight-route { font-size: 26px; color: rgba(255,255,255,0.6); }
+.fcc-section-title { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #e6b800; }
+
+/* Status badge */
+.fcc-status { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; padding: 8px 16px; border-radius: 4px; }
+.fcc-status-ontime { color: #4ade80; background: rgba(74,222,128,0.1); }
+.fcc-status-delayed { color: #ef4444; background: rgba(239,68,68,0.1); }
+.fcc-status-atrisk { color: #f59e0b; background: rgba(245,158,11,0.1); }
+.fcc-status-resolved { color: #60a5fa; background: rgba(96,165,250,0.1); }
+
+/* Fields grid */
+.fcc-detail-fields { display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 32px; }
+.fcc-field { min-width: 160px; }
+.fcc-field label { display: block; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 6px; }
+.fcc-field span { font-size: 24px; font-weight: 600; color: #ffffff; }
+.fcc-val-danger { color: #ef4444 !important; }
+
+/* Alert row */
+.fcc-detail-alert { padding: 24px; background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.15); border-radius: 6px; margin-bottom: 28px; }
+.fcc-alert-row { display: flex; gap: 40px; }
+.fcc-alert-item label { display: block; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 6px; }
+.fcc-alert-item span { font-size: 20px; color: rgba(255,255,255,0.85); }
+
+/* AI block */
+.fcc-ai-block { padding: 28px; background: #0f1629; border-radius: 6px; border: 1px solid rgba(230,184,0,0.1); }
+.fcc-ai-block label { display: block; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: #e6b800; margin-bottom: 12px; }
+.fcc-ai-block p { font-size: 20px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.7; }
+
+/* Incident rows */
+.fcc-inc-row { padding: 18px 28px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s; }
+.fcc-inc-row:last-child { border-bottom: none; }
+.fcc-inc-row:hover { background: rgba(230,184,0,0.05); }
+.fcc-inc-main { display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px; }
+.fcc-inc-number { font-size: 20px; font-weight: 700; color: #e6b800; }
+.fcc-inc-desc { font-size: 20px; color: rgba(255,255,255,0.75); }
+.fcc-inc-meta { display: flex; gap: 20px; }
+.fcc-inc-priority { font-size: 17px; color: #ef4444; font-weight: 600; }
+.fcc-inc-state { font-size: 17px; color: rgba(255,255,255,0.5); }
+.fcc-inc-assignee { font-size: 17px; color: rgba(255,255,255,0.4); }
+
+/* Empty states */
+.fcc-empty-state { text-align: center; color: rgba(255,255,255,0.5); padding: 48px; font-size: 20px; }
+.fcc-empty-state .glyphicon { color: #4ade80; margin-right: 8px; }
+.fcc-not-found { text-align: center; padding: 80px 20px; }
+.fcc-not-found .glyphicon { font-size: 64px; color: #f59e0b; margin-bottom: 24px; display: block; }
+.fcc-not-found h3 { color: #ffffff; margin-bottom: 12px; font-size: 30px; }
+.fcc-not-found p { color: rgba(255,255,255,0.5); margin-bottom: 28px; font-size: 20px; }

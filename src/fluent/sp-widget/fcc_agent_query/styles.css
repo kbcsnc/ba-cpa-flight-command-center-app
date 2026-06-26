@@ -1,0 +1,117 @@
+/* === AI AGENT QUERY WIDGET === */
+.fcc-agent-query {
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Source Sans Pro', 'Segoe UI', sans-serif;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  margin-top: 24px;
+  border: 1px solid rgba(230,184,0,0.2);
+}
+.fcc-aq-header {
+  background: #16213e;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+}
+.fcc-aq-icon { font-size: 22px; }
+.fcc-aq-title { margin: 0; font-size: 16px; font-weight: 700; color: #ffffff; flex: 1; }
+.fcc-aq-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+  background: rgba(230,184,0,0.15); color: #e6b800; padding: 3px 8px; border-radius: 3px;
+}
+.fcc-aq-body { padding: 20px; }
+.fcc-aq-input-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.fcc-aq-input-group { flex: 1; min-width: 120px; }
+.fcc-aq-label {
+  display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  color: rgba(255,255,255,0.5); margin-bottom: 6px; text-transform: uppercase;
+}
+.fcc-aq-input {
+  width: 100%; padding: 10px 14px; font-size: 16px; font-weight: 700;
+  background: #0f1629; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
+  color: #ffffff; letter-spacing: 1px; text-transform: uppercase;
+  transition: border-color 0.2s;
+}
+.fcc-aq-input:focus { outline: none; border-color: #e6b800; }
+.fcc-aq-input::placeholder { color: rgba(255,255,255,0.25); text-transform: none; font-weight: 400; font-size: 14px; }
+.fcc-aq-btn {
+  padding: 10px 18px; font-size: 14px; font-weight: 700;
+  background: #e6b800; color: #1a1a2e; border: none; border-radius: 4px;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.fcc-aq-btn:hover { background: #d4a800; transform: translateY(-1px); }
+.fcc-aq-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.fcc-aq-hint {
+  margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.5;
+}
+.fcc-aq-hint strong { color: rgba(255,255,255,0.6); }
+
+/* Loading — Dancing emoji */
+.fcc-aq-loading { margin-top: 24px; text-align: center; }
+.fcc-aq-loading p { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 12px; }
+.fcc-aq-timer { color: #00ff41; font-family: 'Courier New', Courier, monospace; font-weight: 700; margin-left: 6px; }
+.fcc-aq-dance-emoji {
+  font-size: 48px; display: inline-block;
+  animation: fcc-aq-dance 1s ease-in-out infinite;
+}
+@keyframes fcc-aq-dance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(-10deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-8px) rotate(10deg); }
+}
+.fcc-aq-spinner {
+  display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(26,26,46,0.3);
+  border-top-color: #1a1a2e; border-radius: 50%; animation: fcc-aq-spin 0.6s linear infinite;
+}
+@keyframes fcc-aq-spin { to { transform: rotate(360deg); } }
+
+/* Response — Terminal/Matrix Style */
+.fcc-aq-response.fcc-aq-terminal {
+  margin-top: 20px; background: #0a0a0a; border-radius: 6px;
+  border: 1px solid rgba(0, 255, 65, 0.25); overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.05), inset 0 0 60px rgba(0, 0, 0, 0.3);
+}
+.fcc-aq-terminal .fcc-aq-response-header {
+  padding: 10px 16px; background: #0d0d0d;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 700; color: #00ff41;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+  font-family: 'Courier New', Courier, monospace;
+}
+.fcc-aq-terminal .fcc-aq-response-icon { font-size: 12px; color: #00ff41; }
+.fcc-aq-terminal .fcc-aq-timestamp {
+  margin-left: auto; font-weight: 400; color: rgba(0, 255, 65, 0.4); font-size: 13px;
+}
+.fcc-aq-terminal .fcc-aq-response-body {
+  padding: 16px; font-size: 15px; color: #00ff41; line-height: 1.8;
+  font-family: 'Courier New', Courier, monospace;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.fcc-aq-terminal .fcc-aq-response-body p { margin: 0 0 10px 0; }
+.fcc-aq-terminal .fcc-aq-response-body p:last-child { margin-bottom: 0; }
+.fcc-aq-terminal .fcc-aq-response-body strong {
+  color: #7fff7f; text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+/* Error */
+.fcc-aq-error {
+  margin-top: 14px; padding: 10px 14px; background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2); border-radius: 4px;
+  font-size: 13px; color: #ef4444; display: flex; align-items: center; gap: 8px;
+}
+.fcc-aq-error-icon { font-size: 16px; }
+
+@media (max-width: 768px) {
+  .fcc-aq-input-row { flex-direction: column; align-items: stretch; }
+  .fcc-aq-input-group { max-width: 100%; }
+}

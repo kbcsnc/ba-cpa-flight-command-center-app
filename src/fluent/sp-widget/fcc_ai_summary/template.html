@@ -1,0 +1,26 @@
+<div class="fcc-summary">
+  <div class="fcc-summary-header">
+    <h4><span class="glyphicon glyphicon-flash"></span> Operational Impact</h4>
+  </div>
+  <div class="fcc-summary-body">
+    <p class="fcc-summary-text">{{c.data.summary}}</p>
+    <div class="fcc-summary-metrics">
+      <div class="fcc-metric-card fcc-metric-danger">
+        <span class="fcc-metric-big">HKD ${{c.data.totalExposure | number:0}}</span>
+        <span class="fcc-metric-label">Financial Exposure</span>
+      </div>
+      <div class="fcc-metric-card fcc-metric-warning">
+        <span class="fcc-metric-big">{{c.data.totalPax | number:0}}</span>
+        <span class="fcc-metric-label">Affected Passengers</span>
+      </div>
+      <div class="fcc-metric-card">
+        <span class="fcc-metric-big">{{c.data.incidentCount}}</span>
+        <span class="fcc-metric-label">Active Incidents</span>
+      </div>
+      <div class="fcc-metric-card">
+        <span class="fcc-metric-big fcc-metric-sm">{{c.data.highestRisk}}</span>
+        <span class="fcc-metric-label">Highest Risk Flight</span>
+      </div>
+    </div>
+  </div>
+</div>

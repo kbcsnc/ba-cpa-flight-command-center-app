@@ -1,0 +1,9 @@
+.fcc-welcome { background: #1a1a2e; border-radius: 8px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.3); margin-bottom: 20px; }
+.fcc-welcome-title { font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #e6b800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.fcc-logo-icon { font-size: 20px; }
+.fcc-welcome h2 { margin: 0; font-size: 34px; font-weight: 700; color: #ffffff; }
+.fcc-welcome-sub { margin: 8px 0 0 0; font-size: 18px; color: rgba(255,255,255,0.5); }
+.fcc-welcome-status { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #4ade80; letter-spacing: 1px; text-transform: uppercase; }
+.fcc-status-dot { width: 12px; height: 12px; border-radius: 50%; background: #4ade80; }
+.fcc-dot-pulse { animation: fcc-pulse 2s ease-in-out infinite; }
+@keyframes fcc-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }

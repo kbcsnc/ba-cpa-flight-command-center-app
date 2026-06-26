@@ -1,0 +1,29 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h3 class="panel-title">
+      <span class="glyphicon glyphicon-comment"></span> AI Flight Assistant
+    </h3>
+  </div>
+  <div class="panel-body">
+    <p class="text-muted fcc-agent-desc">Ask the Flight Command Center AI Agent about flight status, delays, incident impact, or financial exposure.</p>
+
+    <button type="button" class="btn btn-primary btn-block fcc-launch-btn" ng-click="c.openPlayground()">
+      <span class="glyphicon glyphicon-new-window"></span> Open AI Agent Chat
+    </button>
+
+    <div class="fcc-prompts-section">
+      <p class="fcc-prompts-label">Try asking:</p>
+      <button type="button"
+        class="btn btn-default btn-sm fcc-prompt-chip"
+        ng-repeat="prompt in c.data.samplePrompts track by $index"
+        ng-click="c.useSamplePrompt(prompt)">
+        {{prompt}}
+      </button>
+    </div>
+
+    <div class="fcc-agent-hint">
+      <span class="glyphicon glyphicon-info-sign"></span>
+      Also available from the <strong>Now Assist</strong> panel (AI icon) anywhere in ServiceNow.
+    </div>
+  </div>
+</div>

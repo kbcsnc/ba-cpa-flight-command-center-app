@@ -1,0 +1,241 @@
+/* === DOCUMENTATION PAGE === */
+.fcc-docs {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  color: rgba(255,255,255,0.85);
+  font-family: 'Source Sans Pro', 'Segoe UI', sans-serif;
+}
+.fcc-docs-header {
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(230,184,0,0.2);
+  padding-bottom: 24px;
+}
+.fcc-docs-header h1 {
+  font-size: 32px; font-weight: 700; color: #ffffff; margin: 0 0 8px 0;
+}
+.fcc-docs-subtitle {
+  font-size: 16px; color: rgba(255,255,255,0.5); margin: 0;
+}
+
+/* Sections */
+.fcc-docs-section {
+  margin-bottom: 48px;
+}
+.fcc-docs-section h2 {
+  font-size: 22px; font-weight: 700; color: #e6b800; margin: 0 0 16px 0;
+  border-bottom: 1px solid rgba(230,184,0,0.15); padding-bottom: 8px;
+}
+.fcc-docs-section h3 {
+  font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.9); margin: 16px 0 8px 0;
+}
+.fcc-docs-section p {
+  font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.7); margin: 0 0 16px 0;
+}
+.fcc-docs-section ul {
+  padding-left: 20px; margin: 0 0 16px 0;
+}
+.fcc-docs-section li {
+  font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.7); margin-bottom: 6px;
+}
+.fcc-docs-section li strong {
+  color: rgba(255,255,255,0.95);
+}
+
+/* Diagrams — large and readable */
+.fcc-docs-diagram {
+  background: #0f1629;
+  border: 1px solid rgba(230,184,0,0.15);
+  border-radius: 8px;
+  padding: 32px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+.fcc-docs-diagram-wide {
+  min-height: 200px;
+}
+
+/* Zoomable images */
+.fcc-docs-zoomable {
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+  border-radius: 4px;
+}
+.fcc-docs-zoomable:hover {
+  opacity: 0.85;
+}
+.fcc-docs-zoom-hint {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 8px;
+}
+
+/* Lightbox overlay */
+.fcc-docs-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  padding: 40px;
+}
+.fcc-docs-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.fcc-docs-lightbox-img {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 0 60px rgba(230, 184, 0, 0.15);
+}
+
+/* Tables */
+.fcc-docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.fcc-docs-table thead th {
+  background: #16213e;
+  color: #e6b800;
+  font-weight: 700;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid rgba(230,184,0,0.3);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fcc-docs-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.75);
+  vertical-align: top;
+}
+.fcc-docs-table tbody tr:hover td {
+  background: rgba(230,184,0,0.03);
+}
+.fcc-docs-table code {
+  background: rgba(230,184,0,0.1);
+  color: #e6b800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+}
+
+/* List styling */
+.fcc-docs-list {
+  list-style: none; padding: 0; margin: 0;
+}
+.fcc-docs-list li {
+  padding: 10px 16px;
+  background: #16213e;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  border-left: 3px solid #e6b800;
+}
+
+/* Detail block */
+.fcc-docs-detail {
+  background: #16213e;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+
+/* Phase blocks (Section 7) */
+.fcc-docs-phase {
+  background: #16213e;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-left: 3px solid #e6b800;
+}
+.fcc-docs-phase h3 {
+  margin: 0 0 8px 0; color: #e6b800; font-size: 15px;
+}
+.fcc-docs-phase p {
+  margin: 0; font-size: 14px; color: rgba(255,255,255,0.7);
+}
+.fcc-docs-phase code {
+  background: rgba(230,184,0,0.1);
+  color: #e6b800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+/* Footer */
+.fcc-docs-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+}
+.fcc-docs-footer p {
+  font-size: 13px; color: rgba(255,255,255,0.3); margin: 0;
+}
+
+/* Prompt Log (Section 7) */
+.fcc-docs-prompt-log {
+  margin-top: 16px;
+}
+.fcc-docs-prompt-phase {
+  margin-top: 24px; margin-bottom: 8px;
+}
+.fcc-docs-prompt-phase h3 {
+  font-size: 15px; font-weight: 700; color: #e6b800; margin: 0;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.fcc-docs-prompt {
+  background: #0f1629;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid #e6b800;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.fcc-prompt-num {
+  display: inline-block;
+  background: #e6b800;
+  color: #1a1a2e;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+.fcc-prompt-label {
+  color: rgba(255,255,255,0.4);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.fcc-prompt-text {
+  color: #00ff41;
+}
+.fcc-prompt-outcome {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+  font-size: 12px;
+  padding-left: 44px;
+}

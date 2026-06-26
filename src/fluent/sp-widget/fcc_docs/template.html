@@ -1,0 +1,271 @@
+<div class="fcc-docs">
+  <div class="fcc-docs-header">
+    <h1>📖 Flight Command Center — Documentation</h1>
+    <p class="fcc-docs-subtitle">Architecture, data flow, and component reference</p>
+  </div>
+
+  <!-- Section 1: AI Agent Execution Flow -->
+  <div class="fcc-docs-section">
+    <h2>1. AI Agent Execution Flow</h2>
+    <p>When a user clicks <strong>"Retrieve Status"</strong> on the dashboard, the following sequence executes:</p>
+    <div class="fcc-docs-diagram fcc-docs-diagram-wide">
+      <img src="ai_agent_execution_flow.png" width="1993" height="729" style="width:100%; height:auto;" ng-click="c.openLightbox('ai_agent_execution_flow.png')" class="fcc-docs-zoomable"/>
+      <div class="fcc-docs-zoom-hint">🔍 Click to enlarge</div>
+    </div>
+    <div class="fcc-docs-detail">
+      <h3>Key Components:</h3>
+      <ul>
+        <li><strong>sn_aia.AiAgentRuntimeUtil().startAiAgentConversation()</strong> — Invokes the AI Agent asynchronously</li>
+        <li><strong>Knowledge Graph (ZCC)</strong> — Zero Copy Connector provides external flight data without replication</li>
+        <li><strong>Store Agent Response Tool</strong> — Writes agent output back to the result table</li>
+        <li><strong>Polling</strong> — Client polls every 3s (max 90s) until status = complete</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 2: High-Level Architecture -->
+  <div class="fcc-docs-section">
+    <h2>2. High-Level Architecture</h2>
+    <div class="fcc-docs-diagram fcc-docs-diagram-wide">
+      <img src="high_level_architecture.png" width="2057" height="460" style="width:100%; height:auto;" ng-click="c.openLightbox('high_level_architecture.png')" class="fcc-docs-zoomable"/>
+      <div class="fcc-docs-zoom-hint">🔍 Click to enlarge</div>
+    </div>
+  </div>
+
+  <!-- Section 3: Tables -->
+  <div class="fcc-docs-section">
+    <h2>3. Data Model</h2>
+    <table class="fcc-docs-table">
+      <thead>
+        <tr><th>Table</th><th>Purpose</th><th>Key Fields</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>x_snc_flight_comma_flight</code></td>
+          <td>Core flight records</td>
+          <td>flight_number, status, delay_minutes, financial_exposure_hkd, passenger_count</td>
+        </tr>
+        <tr>
+          <td><code>x_snc_flight_comma_flight_incident</code></td>
+          <td>M2M link between flights and incidents</td>
+          <td>flight (ref), incident (ref), impact_level</td>
+        </tr>
+        <tr>
+          <td><code>x_snc_flight_comma_agent_result</code></td>
+          <td>Stores AI Agent output for widget polling</td>
+          <td>request_id, flight_number, status, response_text, completed_at</td>
+        </tr>
+        <tr>
+          <td><code>x_snc_flight_comma_config</code></td>
+          <td>Application configuration</td>
+          <td>key, value</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 4: AI Agent Tools -->
+  <div class="fcc-docs-section">
+    <h2>4. AI Agent Tools</h2>
+    <table class="fcc-docs-table">
+      <thead>
+        <tr><th>Tool</th><th>Type</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Get Flight Status</strong></td><td>Knowledge Graph</td><td>Queries CPA Flights ZCC via natural language</td></tr>
+        <tr><td><strong>Analyze Flight Impact</strong></td><td>Script</td><td>Aggregates financial exposure across impacted flights</td></tr>
+        <tr><td><strong>Get Linked Incidents</strong></td><td>Script</td><td>Retrieves IT incidents linked to flights</td></tr>
+        <tr><td><strong>Calculate Compensation</strong></td><td>Script</td><td>Estimates rebooking, meals, hotel, EU261 liability</td></tr>
+        <tr><td><strong>Assess Route Risk</strong></td><td>Script</td><td>Identifies systemic disruption patterns by airport</td></tr>
+        <tr><td><strong>Store Agent Response</strong></td><td>Script</td><td>Writes response to agent_result table for widget</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 5: Portal Widgets -->
+  <div class="fcc-docs-section">
+    <h2>5. Portal Widgets</h2>
+    <table class="fcc-docs-table">
+      <thead>
+        <tr><th>Widget</th><th>Location</th><th>Function</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>fcc_welcome</td><td>Main (top)</td><td>Greeting, date/time, live indicator</td></tr>
+        <tr><td>fcc_incident_kpis</td><td>Main</td><td>Incident KPIs and severity breakdown</td></tr>
+        <tr><td>fcc_flight_board</td><td>Main</td><td>Live flight board with status and delays</td></tr>
+        <tr><td>fcc_agent_launcher</td><td>Sidebar</td><td>Quick-launch for Now Assist chat</td></tr>
+        <tr><td>fcc_agent_query</td><td>Sidebar</td><td>AI Agent query with terminal output</td></tr>
+        <tr><td>fcc_ai_summary</td><td>Sidebar</td><td>Financial exposure and passenger metrics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 6: Technology Stack -->
+  <div class="fcc-docs-section">
+    <h2>6. Technology Stack</h2>
+    <ul class="fcc-docs-list">
+      <li><strong>Platform:</strong> ServiceNow (Now SDK / Fluent DSL)</li>
+      <li><strong>AI:</strong> Now Assist AI Agents (sn_aia) with Knowledge Graph tools</li>
+      <li><strong>Integration:</strong> Zero Copy Connector (ZCC) — external flight data without replication</li>
+      <li><strong>Frontend:</strong> Service Portal (AngularJS + Bootstrap 3), custom dark theme</li>
+      <li><strong>Data:</strong> Custom scoped tables + platform incident table</li>
+      <li><strong>Auth:</strong> Dynamic User mode with role-based ACLs</li>
+    </ul>
+  </div>
+
+  <!-- Section 7: Build Prompt Log -->
+  <div class="fcc-docs-section">
+    <h2>7. Build Prompt Log — How This App Was Built</h2>
+    <p>This application was built entirely through natural language prompts to <strong>ServiceNow Build Agent</strong>. Below are the key prompts used at each phase, documented as a reference for reproducibility.</p>
+
+    <div class="fcc-docs-prompt-log">
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 1: Foundation &amp; Data Model</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#1</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Create a Flight Command Center application for Cathay Pacific IT Operations. Need tables for flights (with status, delays, financial exposure, passengers), flight-incident links, and config."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#2</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Seed demo data — create 10+ realistic flight records with mix of on_time, delayed, at_risk statuses. Include HKG routes to LHR, JFK, SYD, NRT etc."</span>
+      </div>
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 2: Service Portal &amp; Dashboard</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#3</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Create a Service Portal with dark command center theme. Build a dashboard with welcome banner, flight board showing all flights with status colors, and sidebar with operational metrics."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#4</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Add incident KPI widget showing active incident counts, priority breakdown, and linked flights. Add an Agent Launcher widget to open Now Assist panel."</span>
+      </div>
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 3: AI Agent Creation</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#5</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Create an AI Agent called 'Flight Command Center Agent' with tools: Get Flight Status (Knowledge Graph), Analyze Flight Impact, Get Linked Incidents, Calculate Passenger Compensation, Assess Route Risk."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#6</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"I don't see the new tool 'Store Agent Response' on the agent in Agent Studio — can you check why?"</span>
+        <span class="fcc-prompt-outcome">→ Discovered Now.ID mismatch. Agent sys_id on instance didn't match SDK-generated ID. Fixed by hardcoding actual sys_id.</span>
+      </div>
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 4: Widget-to-Agent Integration</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#7</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Create a widget that invokes the AI Agent when user enters a flight number. Widget should call startAiAgentConversation and poll for results."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#8</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"It returns 'Flight CX521 not found' — seems like it checks the local table first instead of querying the AI Agent."</span>
+        <span class="fcc-prompt-outcome">→ Removed local table lookup. Widget now uses agent_result record as targetRecordId directly.</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#9</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Agent is processing but never writes back. Widget times out showing 'No response received'."</span>
+        <span class="fcc-prompt-outcome">→ Found old V1 instructions said "NEVER modify any records. This agent is read-only." — conflicting with Store Agent Response tool. Created V2 with Step 9 mandatory store instruction. Had to manually update in Agent Studio.</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#10</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"I see duplicate tools on the agent in Agent Studio."</span>
+        <span class="fcc-prompt-outcome">→ SDK was creating new M2M records for tools 1-5 that already existed. Fixed by removing tools 1-5 from Fluent code (only Store Agent Response managed by SDK).</span>
+      </div>
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 5: UI/UX Refinements</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#11</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Make the output box like Courier New font, matrix green color, computer terminal style."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#12</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Move the Flight Status widget to the right sidebar. Change loading to dancing man emoji. Update badge to 'Powered by AI Agent'."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#13</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Remove the broken logo placeholder in the header bar. Just show 'COMMAND CTR'. Fix the date showing 1970."</span>
+        <span class="fcc-prompt-outcome">→ Logo img hidden via CSS. Portal title set to 'COMMAND CTR'. Date bug was GlideTime.getByFormat() used for date (time-only object returns epoch). Fixed with JavaScript Date from getNumericValue().</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#14</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Loading text: 'Patience is key... smashing ZCC'. Footer: add 'Crazy hard-work prompting by KB'."</span>
+      </div>
+
+      <div class="fcc-docs-prompt-phase">
+        <h3>Phase 6: Documentation</h3>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#15</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Create a Documentation link in the header bar. Create a page documenting the AI Agent execution flow diagram and high-level architecture of the app."</span>
+      </div>
+
+      <div class="fcc-docs-prompt">
+        <span class="fcc-prompt-num">#16</span>
+        <span class="fcc-prompt-label">Prompt:</span>
+        <span class="fcc-prompt-text">"Diagrams too small. Section 2 has mermaid syntax error. Add Section 7 documenting the actual prompts used."</span>
+      </div>
+
+    </div>
+
+    <div class="fcc-docs-detail">
+      <h3>Key Observations:</h3>
+      <ul>
+        <li><strong>~16 major prompts</strong> built the entire application end-to-end (plus many micro-refinements)</li>
+        <li><strong>Integration debugging</strong> (prompts #6-#10) required the most iterations — sys_id mismatches, version conflicts, duplicate records</li>
+        <li><strong>Visual refinements</strong> (prompts #11-#14) were quick individual changes but numerous</li>
+        <li><strong>Screenshots were critical</strong> for debugging — providing the agent with visual context accelerated fixes</li>
+        <li><strong>Platform knowledge gaps</strong> (GlideTime vs GlideDateTime, Now.ID behavior, Bootstrap 3 in SP) caused most rework</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fcc-docs-footer">
+    <p>Built with ServiceNow Build Agent • Crazy hard-work prompting by KB</p>
+  </div>
+
+  <!-- Lightbox overlay -->
+  <div class="fcc-docs-lightbox" ng-if="c.lightboxImg" ng-click="c.closeLightbox()">
+    <div class="fcc-docs-lightbox-close">✕ Click anywhere to close</div>
+    <img ng-src="{{c.lightboxImg}}" class="fcc-docs-lightbox-img"/>
+  </div>
+</div>

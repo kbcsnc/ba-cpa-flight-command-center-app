@@ -1,0 +1,49 @@
+<div class="fcc-agent-query">
+  <div class="fcc-aq-header">
+    <span class="fcc-aq-icon">🤖</span>
+    <h3 class="fcc-aq-title">Flight Status</h3>
+    <span class="fcc-aq-badge">Powered by AI Agent</span>
+  </div>
+
+  <div class="fcc-aq-body">
+    <div class="fcc-aq-input-row">
+      <div class="fcc-aq-input-group">
+        <label class="fcc-aq-label" for="flightInput">Flight Number</label>
+        <input id="flightInput" type="text" class="fcc-aq-input" ng-model="c.flightNumber"
+               placeholder="e.g. CX888" ng-keypress="c.onKeyPress($event)"
+               ng-disabled="c.loading" maxlength="10" />
+      </div>
+      <button type="button" class="fcc-aq-btn" ng-click="c.retrieveStatus()"
+              ng-disabled="c.loading || !c.flightNumber">
+        <span ng-if="!c.loading">✈ Retrieve Status</span>
+        <span ng-if="c.loading"><span class="fcc-aq-spinner"></span> Querying...</span>
+      </button>
+    </div>
+
+    <div class="fcc-aq-hint" ng-if="!c.data.response && !c.loading && !c.data.error">
+      Enter a flight number and click <strong>Retrieve Status</strong> to invoke the AI Agent.
+    </div>
+
+    <!-- Loading state with dancing emoji -->
+    <div class="fcc-aq-loading" ng-if="c.loading">
+      <div class="fcc-aq-dance-emoji">🕺</div>
+      <p>⏳ Patience is key... smashing ZCC <span class="fcc-aq-timer">{{c.formatTimer()}}</span></p>
+    </div>
+
+    <!-- Response (terminal style) -->
+    <div class="fcc-aq-response fcc-aq-terminal" ng-if="c.data.response && !c.loading">
+      <div class="fcc-aq-response-header">
+        <span class="fcc-aq-response-icon">▶</span>
+        <span>Agent Output</span>
+        <span class="fcc-aq-timestamp">{{c.data.responseTime}}</span>
+      </div>
+      <div class="fcc-aq-response-body" ng-bind-html="c.data.responseHtml"></div>
+    </div>
+
+    <!-- Error -->
+    <div class="fcc-aq-error" ng-if="c.data.error && !c.loading">
+      <span class="fcc-aq-error-icon">⚠</span>
+      <span>{{c.data.error}}</span>
+    </div>
+  </div>
+</div>

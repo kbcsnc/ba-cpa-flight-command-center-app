@@ -1,0 +1,90 @@
+<div class="fcc-dc-widget">
+  <div class="fcc-dc-header">
+    <span class="fcc-dc-icon">💰</span>
+    <h3 class="fcc-dc-title">Disruption Impact</h3>
+    <span class="fcc-dc-badge">Powered by AI Agent</span>
+  </div>
+
+  <div class="fcc-dc-body">
+    <!-- Mode Toggle Tabs -->
+    <div class="fcc-dc-tabs">
+      <button type="button" class="fcc-dc-tab" ng-class="{'fcc-dc-tab-active': c.mode === 'single'}"
+              ng-click="c.setMode('single')" ng-disabled="c.loading">
+        ✈ Single Flight
+      </button>
+      <button type="button" class="fcc-dc-tab" ng-class="{'fcc-dc-tab-active': c.mode === 'compare'}"
+              ng-click="c.setMode('compare')" ng-disabled="c.loading">
+        ⚖ Compare Flights
+      </button>
+    </div>
+
+    <!-- Single Flight Mode -->
+    <div class="fcc-dc-input-section" ng-if="c.mode === 'single'">
+      <div class="fcc-dc-input-row">
+        <div class="fcc-dc-input-group">
+          <label class="fcc-dc-label" for="dcFlightInput">Flight Number</label>
+          <input id="dcFlightInput" type="text" class="fcc-dc-input" ng-model="c.flightNumber"
+                 placeholder="e.g. CX888" ng-keypress="c.onKeyPress($event)"
+                 ng-disabled="c.loading" maxlength="10" />
+        </div>
+        <button type="button" class="fcc-dc-btn" ng-click="c.calculateCost()"
+                ng-disabled="c.loading || !c.flightNumber">
+          <span ng-if="!c.loading">💰 Analyze Impact</span>
+          <span ng-if="c.loading"><span class="fcc-dc-spinner"></span> Calculating...</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compare Flights Mode -->
+    <div class="fcc-dc-input-section" ng-if="c.mode === 'compare'">
+      <div class="fcc-dc-input-row fcc-dc-compare-row">
+        <div class="fcc-dc-input-group">
+          <label class="fcc-dc-label" for="dcFlight1Input">Flight 1</label>
+          <input id="dcFlight1Input" type="text" class="fcc-dc-input" ng-model="c.flight1"
+                 placeholder="e.g. CX888" ng-keypress="c.onKeyPress($event)"
+                 ng-disabled="c.loading" maxlength="10" />
+        </div>
+        <span class="fcc-dc-vs">vs</span>
+        <div class="fcc-dc-input-group">
+          <label class="fcc-dc-label" for="dcFlight2Input">Flight 2</label>
+          <input id="dcFlight2Input" type="text" class="fcc-dc-input" ng-model="c.flight2"
+                 placeholder="e.g. CX101" ng-keypress="c.onKeyPress($event)"
+                 ng-disabled="c.loading" maxlength="10" />
+        </div>
+        <button type="button" class="fcc-dc-btn" ng-click="c.compareCosts()"
+                ng-disabled="c.loading || !c.flight1 || !c.flight2">
+          <span ng-if="!c.loading">⚖ Analyze & Compare</span>
+          <span ng-if="c.loading"><span class="fcc-dc-spinner"></span> Comparing...</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hint -->
+    <div class="fcc-dc-hint" ng-if="!c.data.response && !c.loading && !c.data.error">
+      <span ng-if="c.mode === 'single'">Enter a flight number and click <strong>Analyze Impact</strong> to get the disruption impact analysis.</span>
+      <span ng-if="c.mode === 'compare'">Enter two flight numbers and click <strong>Analyze & Compare</strong> to compare their disruption impact.</span>
+    </div>
+
+    <!-- Loading state with dancing emoji -->
+    <div class="fcc-dc-loading" ng-if="c.loading">
+      <div class="fcc-dc-dance-emoji">🕺</div>
+      <p>⏳ Crunching the numbers... calculating disruption costs <span class="fcc-dc-timer">{{c.formatTimer()}}</span></p>
+    </div>
+
+    <!-- Response (terminal style) -->
+    <div class="fcc-dc-response fcc-dc-terminal" ng-if="c.data.response && !c.loading">
+      <div class="fcc-dc-response-header">
+        <span class="fcc-dc-response-icon">▶</span>
+        <span>Cost Analysis Output</span>
+        <span class="fcc-dc-timestamp">{{c.data.responseTime}}</span>
+      </div>
+      <div class="fcc-dc-response-body" ng-bind-html="c.data.responseHtml"></div>
+    </div>
+
+    <!-- Error -->
+    <div class="fcc-dc-error" ng-if="c.data.error && !c.loading">
+      <span class="fcc-dc-error-icon">⚠</span>
+      <span>{{c.data.error}}</span>
+    </div>
+  </div>
+</div>

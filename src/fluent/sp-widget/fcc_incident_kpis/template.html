@@ -1,0 +1,62 @@
+<div class="fcc-kpi-grid">
+  <!-- Box 1: Critical Incidents (P1+P2) -->
+  <div class="fcc-kpi-box" ng-click="c.drillP1()">
+    <div class="fcc-kpi-box-header"><span class="fcc-kpi-icon fcc-icon-critical">!</span> Critical Incidents</div>
+    <div class="fcc-kpi-box-body">
+      <div class="fcc-kpi-big">{{c.data.p1Active + c.data.p2Active}}</div>
+      <div class="fcc-kpi-breakdown">
+        <span class="fcc-kpi-tag fcc-tag-p1">P1: {{c.data.p1Active}}</span>
+        <span class="fcc-kpi-tag fcc-tag-p2">P2: {{c.data.p2Active}}</span>
+      </div>
+      <div class="fcc-kpi-bar-chart">
+        <div class="fcc-bar-row" ng-repeat="p in c.data.byPriority track by p.priority">
+          <span class="fcc-bar-label">{{p.priority}}</span>
+          <div class="fcc-bar-track"><div class="fcc-bar-fill" ng-style="{'width': c.getBarWidth(p.count) + '%'}"></div></div>
+          <span class="fcc-bar-val">{{p.count}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="fcc-kpi-box-footer">Click to view P1 incidents →</div>
+  </div>
+
+  <!-- Box 2: Total Active Incidents -->
+  <div class="fcc-kpi-box" ng-click="c.drillAll()">
+    <div class="fcc-kpi-box-header"><span class="fcc-kpi-icon fcc-icon-total">#</span> Active Incidents</div>
+    <div class="fcc-kpi-box-body">
+      <div class="fcc-kpi-big">{{c.data.totalActive}}</div>
+      <div class="fcc-kpi-donut">
+        <svg viewBox="0 0 36 36" class="fcc-donut-svg">
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#ef4444" stroke-width="3"
+            ng-attr-stroke-dasharray="{{c.data.totalActive > 0 ? (c.data.p1Active / c.data.totalActive * 97) : 0}} 97"
+            stroke-dashoffset="0" transform="rotate(-90 18 18)"/>
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#f59e0b" stroke-width="3"
+            ng-attr-stroke-dasharray="{{c.data.totalActive > 0 ? (c.data.p2Active / c.data.totalActive * 97) : 0}} 97"
+            ng-attr-stroke-dashoffset="{{c.data.totalActive > 0 ? -(c.data.p1Active / c.data.totalActive * 97) : 0}}"
+            transform="rotate(-90 18 18)"/>
+        </svg>
+      </div>
+      <div class="fcc-kpi-legend">
+        <span><i class="fcc-leg-dot" style="background:#ef4444"></i> P1</span>
+        <span><i class="fcc-leg-dot" style="background:#f59e0b"></i> P2</span>
+        <span><i class="fcc-leg-dot" style="background:rgba(255,255,255,0.2)"></i> Other</span>
+      </div>
+    </div>
+    <div class="fcc-kpi-box-footer">Click to view all active →</div>
+  </div>
+
+  <!-- Box 3: Mean Time to Resolve -->
+  <div class="fcc-kpi-box" ng-click="c.drillAll()">
+    <div class="fcc-kpi-box-header"><span class="fcc-kpi-icon fcc-icon-mttr">⏱</span> Avg. Resolution Time</div>
+    <div class="fcc-kpi-box-body">
+      <div class="fcc-kpi-big">{{c.data.mttr}}</div>
+      <div class="fcc-kpi-categories">
+        <div class="fcc-cat-row" ng-repeat="cat in c.data.byCategory track by cat.category">
+          <span class="fcc-cat-label">{{cat.category}}</span>
+          <span class="fcc-cat-count">{{cat.count}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="fcc-kpi-box-footer">Top categories by volume →</div>
+  </div>
+</div>

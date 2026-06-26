@@ -1,0 +1,53 @@
+.fcc-detail-header {
+  margin-bottom: 20px;
+}
+.fcc-flight-card .panel-heading {
+  background: $brand-primary;
+  color: #fff;
+}
+.fcc-flight-card .panel-title {
+  color: #fff;
+}
+.fcc-field {
+  margin-bottom: 16px;
+}
+.fcc-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+  margin-bottom: 2px;
+}
+.fcc-field span {
+  font-size: 15px;
+  font-weight: 500;
+}
+.fcc-field-alert span {
+  color: $brand-danger;
+  font-weight: 700;
+}
+.fcc-ai-block {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #f0fafa;
+  border-left: 4px solid $brand-primary;
+  border-radius: 4px;
+}
+.fcc-ai-block label {
+  font-size: 12px;
+  font-weight: 600;
+  color: $brand-primary;
+  margin-bottom: 4px;
+}
+.fcc-ai-block p {
+  font-size: 14px;
+  margin: 0;
+}
+.fcc-clickable-row {
+  cursor: pointer;
+}
+.fcc-clickable-row:hover {
+  background-color: rgba(0, 101, 100, 0.06) !important;
+}

@@ -1,0 +1,16 @@
+<div class="fcc-agent">
+  <div class="fcc-agent-header">
+    <h4><span class="glyphicon glyphicon-comment"></span> AI Flight Assistant</h4>
+  </div>
+  <div class="fcc-agent-body">
+    <p class="fcc-agent-desc">Ask the AI Agent about flight status, delays, incident impact, or financial exposure.</p>
+    <button type="button" class="fcc-launch-btn" ng-click="c.openPlayground()">
+      <span class="glyphicon glyphicon-new-window"></span> Open AI Agent Chat
+    </button>
+    <p class="fcc-prompts-label">Try asking:</p>
+    <button type="button" class="fcc-prompt-chip" ng-repeat="prompt in c.data.samplePrompts track by $index" ng-click="c.useSamplePrompt(prompt)">{{prompt}}</button>
+    <div class="fcc-agent-hint">
+      <span class="glyphicon glyphicon-info-sign"></span> Also available via the Virtual Agent chat bubble.
+    </div>
+  </div>
+</div>

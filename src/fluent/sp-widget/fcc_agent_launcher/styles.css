@@ -1,0 +1,11 @@
+.fcc-agent { background: #1a1a2e; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.fcc-agent-header { background: #16213e; padding: 20px 28px; border-bottom: 1px solid rgba(230,184,0,0.15); }
+.fcc-agent-header h4 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #e6b800; text-transform: uppercase; }
+.fcc-agent-body { padding: 28px; }
+.fcc-agent-desc { font-size: 18px; color: rgba(255,255,255,0.65); margin-bottom: 24px; line-height: 1.6; }
+.fcc-launch-btn { display: block; width: 100%; padding: 16px; background: #e6b800; color: #1a1a2e; border: none; border-radius: 4px; font-size: 18px; font-weight: 700; cursor: pointer; text-align: center; margin-bottom: 24px; transition: background 0.2s; }
+.fcc-launch-btn:hover { background: #d4a800; color: #1a1a2e; text-decoration: none; }
+.fcc-prompts-label { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 12px; }
+.fcc-prompt-chip { display: inline-block; margin: 0 8px 12px 0; padding: 9px 16px; border-radius: 16px; font-size: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s; }
+.fcc-prompt-chip:hover { background: #e6b800; color: #1a1a2e; border-color: #e6b800; }
+.fcc-agent-hint { font-size: 16px; color: rgba(255,255,255,0.4); padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }

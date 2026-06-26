@@ -1,0 +1,199 @@
+/* === AIRPORT DEPARTURES BOARD === */
+.fcc-board {
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Source Sans Pro', 'Segoe UI', sans-serif;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.fcc-board-header {
+  background: #e6b800;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fcc-board-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #1a1a2e;
+  margin: 0;
+}
+.fcc-board-caption { margin: 0; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; text-align: center; width: 100%; }
+.fcc-refresh-btn {
+  background: rgba(26,26,46,0.15);
+  border: none;
+  color: #1a1a2e;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+.fcc-refresh-btn:hover { background: rgba(26,26,46,0.3); }
+.fcc-action-btn {
+  background: rgba(26,26,46,0.15);
+  border: none;
+  color: #1a1a2e;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fcc-action-btn:hover { background: rgba(26,26,46,0.3); }
+.fcc-board-actions { display: flex; gap: 8px; align-items: center; }
+
+/* KPI Bar */
+.fcc-board-kpis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 28px 24px;
+  gap: 12px;
+  background: #16213e;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.fcc-kpi-items {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.fcc-kpi-item {
+  padding: 18px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.08);
+  min-width: 110px;
+}
+.fcc-kpi-item:hover { background: rgba(255,255,255,0.05); }
+.fcc-kpi-active { border-color: #e6b800 !important; background: rgba(230,184,0,0.1) !important; }
+.fcc-kpi-count {
+  font-size: 40px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+.fcc-kpi-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.5);
+}
+.fcc-kpi-ontime .fcc-kpi-count { color: #4ade80; }
+.fcc-kpi-delayed .fcc-kpi-count { color: #ef4444; }
+.fcc-kpi-atrisk .fcc-kpi-count { color: #f59e0b; }
+
+/* Table Header */
+.fcc-table-header {
+  display: flex;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: #16213e;
+}
+.fcc-table-header .fcc-col {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.5);
+}
+.fcc-col { flex-shrink: 0; }
+.fcc-col-time { width: 75px; }
+.fcc-col-dest { flex: 1; min-width: 100px; }
+.fcc-col-flight { width: 90px; }
+.fcc-col-gate { width: 65px; text-align: center; }
+.fcc-col-pax { width: 60px; text-align: right; }
+.fcc-col-inc { width: 80px; text-align: center; }
+.fcc-col-status { width: 100px; text-align: right; }
+.fcc-col-action { width: 36px; text-align: center; }
+
+/* Rows */
+.fcc-table-body { overflow-y: auto; }
+.fcc-row-wrapper { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.fcc-table-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 28px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.fcc-table-row:hover { background: rgba(255,255,255,0.03); }
+.fcc-row-expanded { background: rgba(230,184,0,0.03) !important; }
+.fcc-time-val { font-size: 19px; font-weight: 600; color: #e6b800; }
+.fcc-dest-val { font-size: 19px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px; }
+.fcc-dest-delayed { color: #ef4444 !important; }
+.fcc-flight-val { font-size: 18px; color: rgba(255,255,255,0.7); }
+.fcc-gate-val { font-size: 18px; font-weight: 700; color: #e6b800; }
+.fcc-pax-val { font-size: 17px; color: rgba(255,255,255,0.5); }
+
+/* Incident badge in row */
+.fcc-inc-badge {
+  background: #ef4444;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.fcc-inc-none { color: rgba(255,255,255,0.2); font-size: 16px; }
+
+/* Status badges */
+.fcc-status { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 3px; }
+.fcc-status-ontime { color: #4ade80; background: rgba(74,222,128,0.1); }
+.fcc-status-delayed { color: #ef4444; background: rgba(239,68,68,0.1); }
+.fcc-status-atrisk { color: #f59e0b; background: rgba(245,158,11,0.1); }
+.fcc-status-resolved { color: #60a5fa; background: rgba(96,165,250,0.1); }
+.fcc-detail-link { color: rgba(255,255,255,0.3); font-size: 16px; }
+.fcc-detail-link:hover { color: #e6b800; text-decoration: none; }
+
+/* Expanded Panel */
+.fcc-expanded-panel {
+  padding: 20px 28px 24px 28px;
+  background: #0f1629;
+  border-top: 1px solid rgba(230,184,0,0.15);
+}
+.fcc-expand-grid { display: flex; gap: 32px; }
+.fcc-expand-left { flex: 1; }
+.fcc-expand-right { width: 280px; flex-shrink: 0; }
+.fcc-info-block { margin-bottom: 14px; }
+.fcc-info-block label, .fcc-expand-right label, .fcc-incident-viz label, .fcc-finance-block label {
+  display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #e6b800; margin-bottom: 6px;
+}
+.fcc-info-block p, .fcc-no-exposure { font-size: 17px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6; }
+
+/* Incident visualization */
+.fcc-incident-viz { margin-bottom: 16px; }
+.fcc-inc-indicator { display: flex; gap: 6px; margin: 8px 0; }
+.fcc-inc-dot { width: 14px; height: 14px; border-radius: 50%; }
+.fcc-inc-dot-critical { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.5); }
+.fcc-inc-dot-warn { background: #f59e0b; box-shadow: 0 0 6px rgba(245,158,11,0.4); }
+.fcc-inc-count-text { font-size: 15px; color: rgba(255,255,255,0.6); }
+
+/* Finance calc table */
+.fcc-finance-block { margin-top: 4px; }
+.fcc-calc-table { width: 100%; font-size: 15px; color: rgba(255,255,255,0.65); }
+.fcc-calc-table td { padding: 4px 0; }
+.fcc-calc-table td:last-child { text-align: right; font-weight: 500; color: rgba(255,255,255,0.85); }
+.fcc-calc-total td { padding-top: 8px; border-top: 1px solid rgba(230,184,0,0.3); font-weight: 700 !important; color: #e6b800 !important; }
+
+/* Expand Meta */
+.fcc-expand-meta { display: flex; gap: 24px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+.fcc-expand-meta span { font-size: 15px; color: rgba(255,255,255,0.7); }
+.fcc-expand-meta label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-right: 4px; display: inline; }
+.fcc-crew-alert { color: #ef4444 !important; font-style: normal !important; }
+
+.fcc-empty { padding: 48px 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 18px; }
+@keyframes fcc-spin { to { transform: rotate(360deg); } }
+.fcc-spin { animation: fcc-spin 0.8s linear infinite; }
+@media (max-width: 768px) {
+  .fcc-board-kpis { flex-wrap: wrap; }
+  .fcc-expand-grid { flex-direction: column; }
+  .fcc-expand-right { width: 100%; }
+  .fcc-col-pax, .fcc-col-inc { display: none; }
+}
